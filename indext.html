@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanak Kajari Padang</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #ffffff;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(90deg, #1b5e20, #795548);
+      color: white;
+    }
+    header img {
+      width: 70px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    main {
+      max-width: 800px;
+      margin: 20px auto;
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .question {
+      background-color: #e8f5e9;
+      border: 1px solid #c8e6c9;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 8px 0;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .question:hover {
+      background-color: #c8e6c9;
+    }
+    .answer {
+      display: none;
+      background: #fff;
+      border-left: 3px solid #4caf50;
+      margin-top: 5px;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      padding: 15px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9b/Logo_kejaksaan_RI.png" alt="Logo Kejaksaan RI" />
+    <h2>Kejaksaan Negeri Padang</h2>
+    <p><em>Asisten Digital Informasi Publik — Sanak Kajari Padang</em></p>
+  </header>
+
+  <main>
+    <h3>Halo, Sanak! 👋</h3>
+    <p>
+      Saya <strong>Sanak Kajari Padang</strong>, asisten digital Kejaksaan Negeri Padang.
+      Mau tahu soal tilang, Restorative Justice, atau layanan informasi publik?
+      Yuk, pilih pertanyaan di bawah ini!
+    </p>
+
+    <div id="faq"></div>
+  </main>
+
+  <footer>
+    © 2025 Kejaksaan Negeri Padang — Humas. Semua hak dilindungi.
+  </footer>
+
+  <script>
+    const faqs = [
+      ["Bagaimana cara mengambil barang bukti?", "Masyarakat dapat mengambil barang bukti di loket Barang Bukti Kejaksaan Negeri Padang dengan membawa identitas dan surat pengantar dari pengadilan."],
+      ["Bagaimana cara mengecek status tilang?", "Anda dapat mengecek status tilang melalui situs Kejaksaan Negeri Padang atau datang langsung ke loket Tilang dengan membawa nomor registrasi tilang Anda."],
+      ["Apa itu Restorative Justice?", "Restorative Justice adalah penyelesaian perkara pidana dengan melibatkan pelaku, korban, dan masyarakat untuk mencapai perdamaian."],
+      ["Bagaimana prosedur permohonan informasi publik?", "Permohonan informasi publik dapat diajukan melalui PPID Kejaksaan Negeri Padang secara langsung atau melalui surat resmi."],
+      ["Apakah semua perkara bisa Restorative Justice?", "Tidak semua perkara. Hanya perkara tertentu dengan ancaman pidana di bawah 5 tahun dan kerugian yang dapat dipulihkan."],
+      ["Bagaimana cara menghubungi Humas Kejaksaan?", "Anda dapat menghubungi Humas melalui email resmi atau datang langsung ke kantor Kejari Padang di Jl. Gajah Mada, Padang."],
+      ["Apakah ada layanan konsultasi hukum gratis?", "Ya, Kejaksaan Negeri Padang menyediakan layanan konsultasi hukum gratis setiap hari kerja di bidang Datun."],
+      ["Bagaimana jika kehilangan surat tilang?", "Anda bisa datang ke loket tilang dengan membawa identitas diri. Petugas akan membantu pencarian data tilang Anda."],
+      ["Apa tugas utama Humas Kejaksaan?", "Humas bertugas menyampaikan informasi publik, publikasi kegiatan, serta menjaga hubungan baik dengan masyarakat dan media."],
+      ["Bagaimana cara mengetahui jadwal sidang tilang?", "Jadwal sidang tilang biasanya tertera di surat tilang atau dapat ditanyakan langsung ke bagian Tilang Kejari Padang."],
+      ["Apakah Kejaksaan menerima magang mahasiswa?", "Ya, Kejaksaan Negeri Padang membuka kesempatan magang bagi mahasiswa hukum melalui surat permohonan resmi dari kampus."],
+      ["Apa saja bidang di Kejaksaan Negeri Padang?", "Ada bidang Intelijen, Pidana Umum (Pidum), Pidana Khusus (Pidsus), Perdata & Tata Usaha Negara (Datun), serta Pembinaan."],
+      ["Bagaimana mengajukan permohonan pendampingan hukum?", "Permohonan dapat diajukan ke bidang Datun dengan melampirkan surat permohonan dan dokumen pendukung."],
+      ["Apakah Kejari Padang memiliki akun media sosial resmi?", "Ya, Kejari Padang aktif di Instagram dan Facebook resmi untuk publikasi kegiatan dan edukasi hukum."],
+      ["Apa itu pelayanan hukum jemput bola?", "Pelayanan hukum jemput bola adalah kegiatan Kejaksaan mendatangi masyarakat untuk memberikan konsultasi hukum secara langsung."],
+      ["Bagaimana jika ingin melaporkan dugaan pelanggaran hukum?", "Laporan dapat disampaikan ke bidang Intelijen Kejari Padang dengan membawa data dan bukti pendukung."],
+      ["Apakah masyarakat boleh meminta salinan dokumen perkara?", "Salinan dokumen hanya dapat diberikan kepada pihak yang berhak dan sesuai dengan ketentuan hukum yang berlaku."],
+      ["Kapan jam pelayanan publik di Kejari Padang?", "Jam pelayanan publik dimulai pukul 08.00 hingga 15.00 WIB setiap hari kerja, Senin hingga Jumat."],
+      ["Apakah ada layanan informasi online Kejari Padang?", "Ya, masyarakat dapat mengakses berbagai informasi publik melalui laman resmi Kejaksaan Negeri Padang."],
+      ["Apa peran Datun dalam membantu masyarakat?", "Datun membantu memberikan pendapat hukum, bantuan hukum, dan pendampingan kepada instansi pemerintah atau masyarakat yang memerlukan."],
+      ["Bagaimana cara menyampaikan saran atau kritik?", "Masyarakat dapat mengirimkan saran atau kritik melalui kotak saran di kantor Kejari atau melalui email resmi Humas."],
+      ["Apakah bisa mengajukan permohonan wawancara media?", "Ya, media dapat mengajukan permohonan wawancara resmi kepada Humas Kejari Padang dengan surat pengantar."],
+      ["Apakah Kejari Padang punya layanan hotline?", "Saat ini layanan hotline sedang dalam pengembangan. Informasi kontak tersedia di media sosial resmi Kejari Padang."],
+      ["Bagaimana cara melihat publikasi kegiatan Kejari Padang?", "Publikasi kegiatan dapat dilihat di akun Instagram dan situs resmi Kejaksaan Negeri Padang."],
+      ["Bagaimana cara mengikuti kegiatan penyuluhan hukum?", "Kegiatan penyuluhan hukum biasanya diumumkan di media sosial resmi Kejari Padang. Masyarakat dapat mendaftar secara terbuka."]
+    ];
+
+    const container = document.getElementById("faq");
+    faqs.forEach(([q, a]) => {
+      const div = document.createElement("div");
+      div.className = "question";
+      div.innerText = q;
+      const ans = document.createElement("div");
+      ans.className = "answer";
+      ans.innerText = a;
+      div.addEventListener("click", () => {
+        ans.style.display = ans.style.display === "block" ? "none" : "block";
+      });
+      container.appendChild(div);
+      container.appendChild(ans);
+    });
+  </script>
+</body>
+</html>
